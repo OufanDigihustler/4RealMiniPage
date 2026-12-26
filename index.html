@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4REAL — Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+          },
+          colors: {
+            neon: {
+              gold: '#FFB703',
+              magenta: '#FF2A85',
+              cyan: '#00F5D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Vintage Bronx Dark Brick Wall Aesthetic */
+    body {
+      background-color: #0b0808;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 42, 133, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 30%, rgba(0, 245, 212, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(255, 183, 3, 0.12), transparent 42%),
+        linear-gradient(335deg, rgba(24, 16, 16, 0.96) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(30, 20, 20, 0.96) 23px, transparent 23px),
+        linear-gradient(335deg, rgba(24, 16, 16, 0.96) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(30, 20, 20, 0.96) 23px, transparent 23px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 58px 58px, 58px 58px, 58px 58px, 58px 58px;
+      background-position: 0 0, 0 0, 0 0, 0px 2px, 4px 35px, 29px 31px, 34px 6px;
+      color: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    /* Glass Card & LED Glow Effects */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(20, 15, 15, 0.86), rgba(11, 9, 9, 0.92));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .glow-gold { box-shadow: 0 0 22px rgba(255, 183, 3, 0.25); }
+    .glow-magenta { box-shadow: 0 0 24px rgba(255, 42, 133, 0.32); }
+    .glow-cyan { box-shadow: 0 0 22px rgba(0, 245, 212, 0.22); }
+    .text-neon-gold { text-shadow: 0 0 16px rgba(255, 183, 3, 0.55); }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 12px rgba(255, 42, 133, 0.7); }
+      50% { opacity: 0.82; box-shadow: 0 0 4px rgba(255, 42, 133, 0.35); }
+    }
+    .led-pulse { animation: ledPulse 2.4s ease-in-out infinite; }
+
+    /* Smooth 3s Cross-Fade + Subtle Ken Burns Motion (Zero Flicker) */
+    @keyframes kenBurnsSoft {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.06) translate3d(-1%, -0.8%, 0); }
+    }
+    .carousel-slide {
+      transition: opacity 1.1s ease-in-out;
+      will-change: opacity;
+    }
+    .carousel-active-img {
+      animation: kenBurnsSoft 4.2s ease-out forwards;
+      will-change: transform;
+    }
+
+    /* Smooth Scroll-Triggered Morph Transition for Sub Categories */
+    .morph-box {
+      opacity: 0.22;
+      transform: translate3d(0, 28px, 0) scale(0.96);
+      border-radius: 2.75rem;
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform, border-radius;
+    }
+    .morph-box.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      border-radius: 1.5rem;
+    }
+
+    /* Slow Continuous Horizontal Marquee for OG Merchandise */
+    @keyframes merchMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: merchMarquee 32s linear infinite;
+      will-change: transform;
+    }
+    .marquee-viewport:hover .marquee-track,
+    .marquee-viewport:active .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle CRT Frame for Stage Video */
+    .crt-frame {
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 245, 212, 0.14);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #120d0d; }
+    ::-webkit-scrollbar-thumb { background: #3f2e2e; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff2a85; }
+  </style>
+</head>
+<body class="overflow-x-hidden pb-24">
+
+  <!-- Toast Notification Container (No alert()/confirm()) -->
+  <div id="toast-container" class="fixed right-4 top-20 z-[100] flex max-w-xs flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ================================================================
+       TOP NAVIGATION BAR
+       ================================================================ -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0b0808]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <a href="#top" class="group flex items-center gap-3 min-w-0">
+        <div id="nav-logo-wrap" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neon-gold/40 bg-black/70 p-1"></div>
+        <div class="leading-tight truncate">
+          <span class="font-display text-lg font-extrabold tracking-wider text-white group-hover:text-neon-gold transition">4REAL</span>
+          <span class="block truncate text-[10px] font-bold uppercase tracking-[0.2em] text-neon-gold/90">Profile</span>
+        </div>
+      </a>
+
+      <button onclick="openAdminGate()" class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-neutral-100 hover:border-neon-magenta hover:bg-neon-magenta/15 hover:text-white transition active:scale-95">
+        <i class="fa-solid fa-sliders text-neon-magenta"></i>
+        <span id="admin-btn-label">Admin</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       MAIN CONTENT
+       ================================================================ -->
+  <main class="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:space-y-12 sm:px-6 sm:py-10">
+
+    <!-- ================================================================
+         SUB CATEGORY 1: HERO / PROFILE
+         No logo rendered here so editable background stays clearly visible
+         ================================================================ -->
+    <section id="top" class="morph-box relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl scroll-mt-24">
+      <!-- Editable Background Image Layer -->
+      <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center transition-all duration-500"></div>
+      <!-- Editable Overlay Darkness & Blur Layer -->
+      <div id="hero-bg-overlay" class="absolute inset-0 transition-all duration-300"></div>
+
+      <!-- Subtle Corner Neon Glows -->
+      <div class="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-neon-magenta/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-neon-gold/20 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col items-center px-4 py-12 text-center sm:px-8 sm:py-16">
+        <!-- Clean Top Spacer so the Hero background image stays clearly visible -->
+        <div class="h-16 sm:h-24" aria-hidden="true"></div>
+
+        <!-- Subtitle -->
+        <p class="inline-flex items-center justify-center rounded-full border border-neon-gold/40 bg-black/55 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-neon-gold sm:text-xs backdrop-blur-sm">
+          RnB HipHop • Top 40s • Party Anthem
+        </p>
+
+        <!-- Editable Band Description Narrative (max 1000 chars) -->
+        <div class="mt-6 w-full max-w-2xl rounded-2xl border border-white/10 bg-black/55 p-4 sm:p-6 backdrop-blur-md text-center">
+          <p id="band-description" class="whitespace-pre-line break-words text-xs leading-relaxed text-neutral-100 sm:text-sm"></p>
+        </div>
+
+        <!-- Smooth 3-Second Auto-Fade Image Carousel -->
+        <div class="mt-7 w-full max-w-2xl">
+          <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-black/80 p-1.5 shadow-2xl">
+            <div id="carousel-viewport" class="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-xl bg-black">
+              <div id="carousel-slides" class="relative h-full w-full"></div>
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-3.5 text-center">
+                <p id="carousel-caption" class="font-display text-xs font-bold text-white sm:text-base break-words"></p>
+              </div>
+            </div>
+            <!-- Indicator Dots -->
+            <div id="carousel-dots" class="mt-2.5 mb-1 flex items-center justify-center gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Primary CTAs -->
+        <div class="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+          <button onclick="openRequestModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-neon-magenta to-pink-600 px-7 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white glow-magenta hover:brightness-110 transition active:scale-95">
+            <i class="fa-solid fa-music"></i>
+            Request a Song
+          </button>
+          <a href="#media-tip" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl border border-neon-gold/50 bg-black/55 px-6 py-3.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-neon-gold backdrop-blur-sm hover:bg-neon-gold hover:text-black transition active:scale-95">
+            <i class="fa-solid fa-qrcode"></i>
+            Tip the Band (QRIS)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SUB CATEGORY 2: UPCOMING SINGLE PROMO ("SOON TO BE LAUNCHED")
+         Positioned BEFORE Follow The Frequency
+         ================================================================ -->
+    <section id="single-promo" class="scroll-mt-24">
+      <div class="morph-box glass-card relative overflow-hidden rounded-3xl p-5 sm:p-8 border border-neon-cyan/30 glow-cyan">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-neon-cyan/15 blur-3xl"></div>
+        <div class="relative z-10 grid grid-cols-1 gap-6 md:grid-cols-12 items-center">
+          <!-- Cover Art -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[260px] aspect-square overflow-hidden rounded-2xl border-2 border-neon-cyan/50 bg-black shadow-2xl">
+              <img id="single-cover-img" src="" alt="Upcoming Single Cover" class="h-full w-full object-cover" onerror="this.src='https://placehold.co/600x600/0f171a/00F5D4?text=4REAL+SINGLE'" />
+              <span id="single-badge" class="absolute left-3 top-3 rounded-full bg-neon-magenta px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-lg led-pulse">
+                Soon To Be Launched
+              </span>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="md:col-span-7 text-center">
+            <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-neon-cyan">Original Release • Debut Single</p>
+            <h2 id="single-title" class="mt-2 font-display text-2xl font-extrabold uppercase text-white sm:text-4xl break-words leading-tight"></h2>
+
+            <div class="mt-3.5 inline-flex items-center gap-2 rounded-xl border border-neon-gold/40 bg-neon-gold/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-neon-gold">
+              <i class="fa-regular fa-calendar"></i>
+              <span id="single-release-date"></span>
+            </div>
+
+            <p id="single-teaser" class="mx-auto mt-4 max-w-xl text-xs leading-relaxed text-neutral-200 sm:text-sm break-words"></p>
+
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <a id="single-presave-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl bg-neon-cyan px-5 py-2.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-black hover:brightness-110 transition active:scale-95">
+                <i class="fa-solid fa-bell"></i>
+                Pre-Save / Teaser Link
+              </a>
+              <button onclick="openRequestModal()" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white hover:border-neon-magenta transition">
+                <i class="fa-solid fa-headphones"></i>
+                Ask For A Live Snippet
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SUB CATEGORY 3: FOLLOW THE FREQUENCY (SOCIAL + CONTACT US)
+         Compact centered social boxes + CTWA WhatsApp + legible Mailto
+         ================================================================ -->
+    <section id="follow-frequency" class="scroll-mt-24">
+      <div class="morph-box glass-card rounded-3xl p-5 sm:p-8 border-t-4 border-t-neon-magenta text-center">
+        <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-neon-magenta">Social • Bookings • Direct Line</p>
+        <h2 class="mt-1 font-display text-2xl font-extrabold uppercase text-white sm:text-3xl leading-tight">Follow The Frequency</h2>
+        <p class="mx-auto mt-2 max-w-lg text-xs text-neutral-300 leading-relaxed">
+          Connect with 4REAL across our channels or tap below to launch a direct WhatsApp chat (CTWA) or compose an email for bookings.
+        </p>
+
+        <!-- Direct Contact Cards -->
+        <div class="mx-auto mt-6 grid max-w-2xl grid-cols-1 gap-3.5 md:grid-cols-2">
+          <a id="contact-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-4 text-left hover:bg-emerald-500/20 transition">
+            <div class="flex min-w-0 items-center gap-3">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-xl text-white">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">WhatsApp Direct (CTWA)</p>
+                <p id="contact-wa-text" class="break-all text-xs font-bold text-white sm:text-sm"></p>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square shrink-0 text-xs text-emerald-300 group-hover:translate-x-0.5 transition"></i>
+          </a>
+
+          <a id="contact-email-link" href="#" class="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-neon-cyan/40 bg-neon-cyan/10 p-4 text-left hover:bg-neon-cyan/20 transition">
+            <div class="flex min-w-0 items-center gap-3">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neon-cyan text-lg text-black">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-neon-cyan">Email Booking</p>
+                <p id="contact-email-text" class="break-all text-[11px] font-bold leading-snug text-white sm:text-xs"></p>
+              </div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square shrink-0 text-xs text-neon-cyan group-hover:translate-x-0.5 transition"></i>
+          </a>
+        </div>
+
+        <!-- Compact Centered Social Media Links -->
+        <div id="social-links-grid" class="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SUB CATEGORY 4 & 5: VIDEO SHOWCASE & QRIS TIP JAR
+         ================================================================ -->
+    <section id="media-tip" class="scroll-mt-24 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Video / Moving Visuals -->
+      <div class="morph-box lg:col-span-7 glass-card flex flex-col justify-between rounded-3xl border border-neon-cyan/25 p-5 sm:p-6 text-center">
+        <div class="mb-4">
+          <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-neon-cyan">Live Reel</p>
+          <h2 class="font-display text-xl font-extrabold uppercase text-white sm:text-2xl leading-tight">Stage Visuals &amp; Video</h2>
+        </div>
+        <div id="video-stage" class="crt-frame flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-black"></div>
+      </div>
+
+      <!-- QRIS Donation / Tip Jar -->
+      <div class="morph-box lg:col-span-5 glass-card flex flex-col items-center justify-center rounded-3xl border-t-4 border-t-neon-gold p-5 sm:p-6 text-center">
+        <span class="rounded-full border border-neon-gold/30 bg-neon-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-neon-gold">Support The Groove</span>
+        <h2 class="mt-2.5 font-display text-xl font-extrabold uppercase text-white sm:text-2xl leading-tight">Tip The Band (QRIS)</h2>
+        <p class="mt-1.5 max-w-xs text-xs leading-relaxed text-neutral-300">
+          Tap the QRIS code to zoom in and drop a tip for the crew.
+        </p>
+        <button onclick="openQrisZoom()" class="group relative mt-4 overflow-hidden rounded-2xl border-2 border-neon-gold/50 bg-white p-2.5 glow-gold transition hover:scale-[1.02] active:scale-95">
+          <img id="qris-display-img" src="" alt="QRIS Tip Code" class="h-44 w-44 object-contain" />
+          <span class="mt-1.5 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-800">
+            <i class="fa-solid fa-magnifying-glass-plus"></i> Tap to zoom
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BOTTOM SUB CATEGORY: OG MERCHANDISE 4REAL (SLOW MARQUEE)
+         ================================================================ -->
+    <section id="merch" class="morph-box scroll-mt-24 text-center">
+      <div class="mb-4 flex flex-col items-center justify-center gap-1.5">
+        <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-neon-gold">Limited Drops • Streetwear</p>
+        <h2 class="font-display text-2xl font-extrabold uppercase text-white sm:text-3xl leading-tight">OG Merchandise 4REAL</h2>
+        <p class="text-xs text-neutral-400">Hover or tap a card to pause • Click to shop</p>
+      </div>
+
+      <div class="marquee-viewport relative overflow-hidden rounded-3xl border border-white/10 bg-black/45 py-5">
+        <!-- Soft Edge Fades -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0b0808] to-transparent"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0b0808] to-transparent"></div>
+        <div id="merch-marquee-track" class="marquee-track gap-4 px-4"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-8 text-center text-xs text-neutral-400">
+      <p class="font-display font-bold uppercase tracking-[0.2em] text-neutral-200">4REAL — Profile</p>
+      <p class="mt-1.5">&copy; <span id="footer-year"></span> 4REAL Collective. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <!-- ================================================================
+       FLOATING BACKGROUND MUSIC PLAYER
+       ================================================================ -->
+  <div id="floating-player" class="fixed bottom-4 left-1/2 z-40 w-[92%] max-w-md -translate-x-1/2 rounded-2xl border border-neon-gold/35 bg-[#120d0d]/92 px-3.5 py-2.5 shadow-2xl backdrop-blur-md">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-3">
+        <button id="music-toggle-btn" onclick="toggleBackgroundMusic()" aria-label="Play or Pause Music" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neon-gold text-black hover:brightness-110 transition active:scale-95">
+          <i id="music-toggle-icon" class="fa-solid fa-play text-xs"></i>
+        </button>
+        <div class="min-w-0 text-left leading-tight">
+          <p id="music-track-title" class="truncate text-xs font-bold text-white">4REAL Lounge Vibe</p>
+          <p id="music-track-status" class="truncate text-[10px] font-medium text-neon-gold/90">Tap play to listen</p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-neon-magenta led-pulse"></span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">BGM</span>
+      </div>
+    </div>
+    <audio id="bg-audio" loop preload="metadata"></audio>
+  </div>
+
+  <!-- ================================================================
+       POPUP MODAL: SONG REQUEST
+       ================================================================ -->
+  <div id="request-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="glass-card relative w-full max-w-md rounded-3xl border border-neon-magenta/40 p-6 glow-magenta">
+      <button onclick="closeRequestModal()" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-neutral-300 hover:bg-neon-magenta hover:text-white transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center">
+        <span class="rounded-full bg-neon-magenta/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-neon-magenta">Live Crowd Queue</span>
+        <h3 class="mt-2 font-display text-2xl font-extrabold uppercase text-white">Request a Song</h3>
+        <p class="mt-1 text-xs text-neutral-400">Send your track directly to the 4REAL stage booth.</p>
+      </div>
+
+      <form id="song-request-form" onsubmit="submitSongRequest(event)" class="mt-5 space-y-3.5">
+        <div>
+          <div class="mb-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-300">
+            <label for="req-ig">IG Username</label>
+            <span id="count-ig" class="text-neon-gold">0/50</span>
+          </div>
+          <input id="req-ig" type="text" maxlength="50" required placeholder="@yourhandle" oninput="updateCounter('req-ig','count-ig',50)" class="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-neon-magenta focus:outline-none" />
+        </div>
+
+        <div>
+          <div class="mb-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-300">
+            <label for="req-title">Song Title</label>
+            <span id="count-title" class="text-neon-gold">0/50</span>
+          </div>
+          <input id="req-title" type="text" maxlength="50" required placeholder="e.g. No Diggity" oninput="updateCounter('req-title','count-title',50)" class="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-neon-magenta focus:outline-none" />
+        </div>
+
+        <div>
+          <div class="mb-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-300">
+            <label for="req-artist">Artist</label>
+            <span id="count-artist" class="text-neon-gold">0/50</span>
+          </div>
+          <input id="req-artist" type="text" maxlength="50" required placeholder="e.g. Blackstreet" oninput="updateCounter('req-artist','count-artist',50)" class="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-neon-magenta focus:outline-none" />
+        </div>
+
+        <div>
+          <div class="mb-1 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-neutral-300">
+            <label for="req-note">Note &amp; Message</label>
+            <span id="count-note" class="text-neon-gold">0/100</span>
+          </div>
+          <textarea id="req-note" rows="3" maxlength="100" placeholder="Shoutout, birthday, or special vibe..." oninput="updateCounter('req-note','count-note',100)" class="w-full resize-none rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-neon-magenta focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-neon-magenta to-pink-600 py-3 text-xs font-extrabold uppercase tracking-wider text-white glow-magenta hover:brightness-110 transition active:scale-95">
+          Submit Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: QRIS ZOOM
+       ================================================================ -->
+  <div id="qris-zoom-modal" onclick="closeQrisZoom()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="relative flex max-w-sm flex-col items-center rounded-3xl border border-neon-gold/50 bg-white p-5 text-center glow-gold">
+      <button onclick="closeQrisZoom()" class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-neutral-200 text-neutral-800 hover:bg-neutral-300">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <p class="font-display text-lg font-extrabold uppercase text-neutral-900">Scan QRIS — 4REAL</p>
+      <img id="qris-zoom-img" src="" alt="QRIS Zoom" class="mt-3 h-64 w-64 object-contain sm:h-72 sm:w-72" />
+      <p class="mt-2 text-[11px] font-semibold text-neutral-600">Thank you for keeping the groove alive.</p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: ADMIN LOGIN
+       ================================================================ -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="glass-card relative w-full max-w-sm rounded-3xl border border-neon-gold/40 p-6">
+      <button onclick="closeAdminLogin()" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-neutral-300 hover:bg-neon-magenta hover:text-white transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-neon-gold/15 text-neon-gold">
+          <i class="fa-solid fa-lock text-xl"></i>
+        </div>
+        <h3 class="mt-3 font-display text-2xl font-extrabold uppercase text-white">Admin Studio</h3>
+        <p class="mt-1 text-xs text-neutral-400">Authorized 4REAL management only.</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="mt-5 space-y-3.5">
+        <div>
+          <label class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-neutral-300">Username</label>
+          <input id="login-user" type="text" required placeholder="admin" class="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white focus:border-neon-gold focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-neutral-300">Password</label>
+          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-white/15 bg-black/60 px-3.5 py-2.5 text-sm text-white focus:border-neon-gold focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-2xl bg-neon-gold py-3 text-xs font-extrabold uppercase tracking-wider text-black hover:brightness-110 transition active:scale-95">
+          Unlock Studio
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL: TABBED ADMIN STUDIO (8 TABS)
+       ================================================================ -->
+  <div id="admin-studio-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-2 sm:p-4 backdrop-blur-md">
+    <div class="glass-card flex h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-neon-magenta/40">
+      <!-- Studio Header -->
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-2.5">
+          <div id="admin-logo-preview" class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-neon-gold/40 bg-black p-1"></div>
+          <div>
+            <h3 class="font-display text-base font-extrabold uppercase text-white sm:text-lg">4REAL Admin Studio</h3>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-neon-cyan">Changes auto-save to this browser</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="adminLogout()" class="rounded-xl border border-white/15 bg-white/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-300 hover:bg-red-500/20 hover:text-red-300 transition">
+            Logout
+          </button>
+          <button onclick="closeAdminStudio()" class="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-neutral-200 hover:bg-neon-magenta hover:text-white transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Tabs -->
+      <div class="flex gap-1.5 overflow-x-auto border-b border-white/10 bg-black/40 px-3 py-2.5 sm:px-5">
+        <button data-tab="tab-hero" onclick="switchAdminTab('tab-hero')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">1. Hero &amp; Bio</button>
+        <button data-tab="tab-photos" onclick="switchAdminTab('tab-photos')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">2. Carousel</button>
+        <button data-tab="tab-single" onclick="switchAdminTab('tab-single')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">3. Single Promo</button>
+        <button data-tab="tab-follow" onclick="switchAdminTab('tab-follow')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">4. Follow &amp; Contact</button>
+        <button data-tab="tab-media" onclick="switchAdminTab('tab-media')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">5. Video &amp; QRIS</button>
+        <button data-tab="tab-merch" onclick="switchAdminTab('tab-merch')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">6. OG Merch</button>
+        <button data-tab="tab-music" onclick="switchAdminTab('tab-music')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">7. Music</button>
+        <button data-tab="tab-requests" onclick="switchAdminTab('tab-requests')" class="admin-tab whitespace-nowrap rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider transition">8. Requests (<span id="req-badge-count">0</span>)</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+
+        <!-- TAB 1: HERO BG, BLUR/DARKNESS, LOGO & BIO -->
+        <div id="tab-hero" class="admin-panel space-y-6">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-4">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-gold">Hero Background Image</h4>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer rounded-xl bg-neon-gold px-4 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Upload Background
+                <input type="file" accept="image/*" class="hidden" onchange="uploadHeroBg(event)" />
+              </label>
+              <button onclick="clearHeroBg()" class="rounded-xl border border-red-400/40 bg-red-500/15 px-4 py-2 text-xs font-bold uppercase text-red-300 hover:bg-red-500/25 transition">
+                Reset / Remove BG
+              </button>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-neutral-300">
+                  <span>Overlay Darkness</span>
+                  <span id="hero-dark-val">55%</span>
+                </div>
+                <input id="hero-dark-slider" type="range" min="0" max="90" value="55" oninput="updateHeroFilters()" class="w-full accent-neon-gold" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-neutral-300">
+                  <span>Background Blur</span>
+                  <span id="hero-blur-val">0px</span>
+                </div>
+                <input id="hero-blur-slider" type="range" min="0" max="16" value="0" oninput="updateHeroFilters()" class="w-full accent-neon-cyan" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-cyan">Navbar Logo (Top Bar Only)</h4>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer rounded-xl bg-neon-cyan px-4 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Upload Logo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadLogo(event)" />
+              </label>
+              <button onclick="clearLogo()" class="rounded-xl border border-red-400/40 bg-red-500/15 px-4 py-2 text-xs font-bold uppercase text-red-300 hover:bg-red-500/25 transition">
+                Delete Logo
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-sm font-extrabold uppercase text-neon-magenta">Band Description Narrative</h4>
+              <span id="admin-bio-count" class="text-xs font-bold text-neon-gold">0/1000</span>
+            </div>
+            <textarea id="admin-bio-input" rows="5" maxlength="1000" oninput="updateCounter('admin-bio-input','admin-bio-count',1000)" class="w-full rounded-xl border border-white/15 bg-black/70 p-3 text-xs leading-relaxed text-white focus:border-neon-magenta focus:outline-none"></textarea>
+            <button onclick="saveBio()" class="rounded-xl bg-neon-magenta px-5 py-2 text-xs font-extrabold uppercase text-white hover:brightness-110 transition">
+              Save Narrative
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: CAROUSEL PHOTOS -->
+        <div id="tab-photos" class="admin-panel hidden space-y-5">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-gold">Add Photo to 3s Auto-Fade Carousel</h4>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input id="photo-caption-input" type="text" placeholder="Optional caption (e.g. Friday Night Set)" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white focus:border-neon-gold focus:outline-none" />
+              <label class="cursor-pointer rounded-xl bg-neon-gold px-4 py-2 text-center text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Upload Image File
+                <input type="file" accept="image/*" class="hidden" onchange="uploadCarouselPhoto(event)" />
+              </label>
+            </div>
+          </div>
+          <div id="admin-photos-list" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+        </div>
+
+        <!-- TAB 3: UPCOMING SINGLE PROMO -->
+        <div id="tab-single" class="admin-panel hidden space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-cyan">Upcoming Single Promo ("Soon to be Launched")</h4>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer rounded-xl bg-neon-cyan px-4 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Upload Cover Art
+                <input type="file" accept="image/*" class="hidden" onchange="uploadSingleCover(event)" />
+              </label>
+            </div>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase text-neutral-400">Single Title</label>
+                <input id="single-title-input" type="text" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase text-neutral-400">Release Date / Status</label>
+                <input id="single-date-input" type="text" placeholder="e.g. Coming Soon — Q1 2027" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-neutral-400">Short Teaser Text</label>
+              <textarea id="single-teaser-input" rows="3" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white"></textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-neutral-400">Pre-Save / Teaser Link</label>
+              <input id="single-link-input" type="url" placeholder="https://..." class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+            </div>
+            <button onclick="saveSinglePromo()" class="rounded-xl bg-neon-cyan px-5 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+              Save Single Promo
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 4: FOLLOW THE FREQUENCY (SOCIAL + CONTACT) -->
+        <div id="tab-follow" class="admin-panel hidden space-y-5">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-emerald-300">Direct Contact Us</h4>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase text-neutral-400">WhatsApp Number (with country code)</label>
+                <input id="contact-wa-input" type="text" placeholder="6281234567890" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase text-neutral-400">Booking Email</label>
+                <input id="contact-email-input" type="email" placeholder="bookings@4realband.com" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+            <button onclick="saveContact()" class="rounded-xl bg-emerald-500 px-5 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+              Save Contact Details
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-magenta">Add Social Media Link</h4>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <select id="social-platform-input" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white">
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+                <option value="Spotify">Spotify</option>
+                <option value="SoundCloud">SoundCloud</option>
+                <option value="X / Twitter">X / Twitter</option>
+              </select>
+              <input id="social-url-input" type="url" placeholder="https://..." class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white sm:col-span-2" />
+            </div>
+            <button onclick="addSocialLink()" class="rounded-xl bg-neon-magenta px-5 py-2 text-xs font-extrabold uppercase text-white hover:brightness-110 transition">
+              Add Social Link
+            </button>
+            <div id="admin-socials-list" class="mt-3 space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: VIDEO & QRIS -->
+        <div id="tab-media" class="admin-panel hidden space-y-5">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-cyan">Stage Video / Moving Visuals</h4>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input id="video-url-input" type="url" placeholder="YouTube or direct MP4 URL" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              <button onclick="saveVideoUrl()" class="rounded-xl bg-neon-cyan px-4 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Save Video URL
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <label class="cursor-pointer rounded-xl border border-neon-cyan/50 bg-neon-cyan/10 px-4 py-2 text-xs font-bold uppercase text-neon-cyan hover:bg-neon-cyan/20 transition">
+                Upload Local Video (MP4/WebM)
+                <input type="file" accept="video/*" class="hidden" onchange="uploadLocalVideo(event)" />
+              </label>
+              <button onclick="clearVideo()" class="rounded-xl border border-red-400/40 bg-red-500/15 px-4 py-2 text-xs font-bold uppercase text-red-300 hover:bg-red-500/25 transition">
+                Delete Video
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-gold">QRIS Tip Jar Image</h4>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer rounded-xl bg-neon-gold px-4 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Upload QRIS Image
+                <input type="file" accept="image/*" class="hidden" onchange="uploadQris(event)" />
+              </label>
+              <button onclick="clearQris()" class="rounded-xl border border-red-400/40 bg-red-500/15 px-4 py-2 text-xs font-bold uppercase text-red-300 hover:bg-red-500/25 transition">
+                Reset / Remove QRIS
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: OG MERCHANDISE 4REAL -->
+        <div id="tab-merch" class="admin-panel hidden space-y-5">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-gold">Add OG Merchandise Item</h4>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input id="merch-title-input" type="text" placeholder="Item Title (e.g. 4REAL Boxy Tee)" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              <input id="merch-link-input" type="url" placeholder="Sales Link (https://...)" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              <input id="merch-orig-input" type="text" placeholder="Original Price (e.g. IDR 299K)" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              <input id="merch-disc-input" type="text" placeholder="Discount Price (e.g. IDR 199K)" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer rounded-xl border border-neon-gold/40 bg-neon-gold/10 px-4 py-2 text-xs font-bold uppercase text-neon-gold">
+                <span id="merch-img-label">Choose Merch Image</span>
+                <input type="file" accept="image/*" class="hidden" onchange="stageMerchImage(event)" />
+              </label>
+              <button onclick="addMerchItem()" class="rounded-xl bg-neon-gold px-5 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Add Item
+              </button>
+            </div>
+          </div>
+          <div id="admin-merch-list" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+        </div>
+
+        <!-- TAB 7: BACKGROUND MUSIC -->
+        <div id="tab-music" class="admin-panel hidden space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 space-y-3">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-gold">Background Music Player</h4>
+            <input id="music-title-input" type="text" placeholder="Track Title (e.g. 4REAL Late Night Groove)" class="w-full rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input id="music-url-input" type="url" placeholder="Direct MP3 Audio URL" class="rounded-xl border border-white/15 bg-black/70 px-3 py-2 text-xs text-white" />
+              <button onclick="saveMusicUrl()" class="rounded-xl bg-neon-gold px-4 py-2 text-xs font-extrabold uppercase text-black hover:brightness-110 transition">
+                Save Track URL
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <label class="cursor-pointer rounded-xl border border-neon-cyan/50 bg-neon-cyan/10 px-4 py-2 text-xs font-bold uppercase text-neon-cyan hover:bg-neon-cyan/20 transition">
+                Upload Local MP3
+                <input type="file" accept="audio/*" class="hidden" onchange="uploadMusicFile(event)" />
+              </label>
+              <button onclick="clearMusic()" class="rounded-xl border border-red-400/40 bg-red-500/15 px-4 py-2 text-xs font-bold uppercase text-red-300 hover:bg-red-500/25 transition">
+                Remove Audio
+              </button>
+            </div>
+            <p class="text-[11px] text-neutral-400">Note: Large MP3 files may exceed browser localStorage limits; direct MP3 URLs are recommended for reliability.</p>
+          </div>
+        </div>
+
+        <!-- TAB 8: INCOMING SONG REQUESTS -->
+        <div id="tab-requests" class="admin-panel hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display text-sm font-extrabold uppercase text-neon-magenta">Incoming Song Requests</h4>
+            <button onclick="clearAllRequests()" class="rounded-lg border border-red-400/40 bg-red-500/10 px-3 py-1 text-[10px] font-bold uppercase text-red-300 hover:bg-red-500/25 transition">
+              Clear All
+            </button>
+          </div>
+          <div id="admin-requests-list" class="space-y-2.5"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       APPLICATION SCRIPT
+       Preserves exact localStorage key: "4real_band_state_v2"
+       ================================================================ -->
+  <script>
+    const STORAGE_KEY = '4real_band_state_v2';
+    const ADMIN_AUTH_KEY = '4real_admin_logged_in';
+
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 100 100" class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="#0b0808"/>
+        <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#FFB703" font-family="Syne, sans-serif" font-weight="800" font-size="38">4R</text>
+      </svg>`;
+
+    const DEFAULT_QRIS_URL = 'https://placehold.co/500x500/ffffff/111111?text=UPLOAD+QRIS+IN+STUDIO';
+
+    const defaultState = {
+      logoDataUrl: '',
+      heroBgUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80',
+      heroDarkness: 55,
+      heroBlur: 0,
+      description:
+        "Born from late-night grooves and classic Bronx attitude, 4REAL brings an exclusive R&B and Hip-Hop live experience to every stage. Smooth harmonies, heavy pocket drums, and crowd-moving anthems—built strictly for real music lovers.",
+      photos: [
+        { url: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1200&q=80', caption: 'Live Sessions — Late Night Groove' },
+        { url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80', caption: 'Electric Atmosphere — Main Stage' },
+        { url: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80', caption: 'Crowd Energy — Pure 4REAL Vibe' }
+      ],
+      singlePromo: {
+        coverUrl: 'https://placehold.co/600x600/0f171a/00F5D4?text=4REAL+DEBUT+SINGLE',
+        title: 'Midnight On 149th',
+        releaseDate: 'Coming Soon — 2027',
+        teaser: 'Our debut original R&B / Hip-Hop single blends velvety keys, gritty boom-bap percussion, and soulful vocals. Stay tuned for the official drop.',
+        link: 'https://open.spotify.com'
+      },
+      videoUrl: '',
+      qrisDataUrl: '',
+      socials: [
+        { platform: 'Instagram', url: 'https://instagram.com' },
+        { platform: 'TikTok', url: 'https://tiktok.com' },
+        { platform: 'YouTube', url: 'https://youtube.com' },
+        { platform: 'Spotify', url: 'https://spotify.com' }
+      ],
+      contact: {
+        whatsapp: '6281234567890',
+        email: 'bookings@4realcollective.com'
+      },
+      merch: [
+        {
+          title: '4REAL Boxy Hoodie — Vintage Black',
+          origPrice: 'IDR 450K',
+          discPrice: 'IDR 349K',
+          link: 'https://instagram.com',
+          image: 'https://placehold.co/400x400/1a1414/FFB703?text=4REAL+HOODIE'
+        },
+        {
+          title: 'Bronx Neon Graphic Tee',
+          origPrice: 'IDR 249K',
+          discPrice: 'IDR 189K',
+          link: 'https://instagram.com',
+          image: 'https://placehold.co/400x400/141a1a/00F5D4?text=4REAL+TEE'
+        },
+        {
+          title: '4REAL OG Dad Cap',
+          origPrice: 'IDR 199K',
+          discPrice: 'IDR 149K',
+          link: 'https://instagram.com',
+          image: 'https://placehold.co/400x400/1a1116/FF2A85?text=4REAL+CAP'
+        }
+      ],
+      music: {
+        title: '4REAL Lounge Vibe',
+        url: ''
+      },
+      requests: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          singlePromo: { ...defaultState.singlePromo, ...(parsed.singlePromo || {}) },
+          contact: { ...defaultState.contact, ...(parsed.contact || {}) },
+          music: { ...defaultState.music, ...(parsed.music || {}) },
+          photos: Array.isArray(parsed.photos) ? parsed.photos : defaultState.photos,
+          socials: Array.isArray(parsed.socials) ? parsed.socials : defaultState.socials,
+          merch: Array.isArray(parsed.merch) ? parsed.merch : defaultState.merch,
+          requests: Array.isArray(parsed.requests) ? parsed.requests : []
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let currentSlide = 0;
+    let slideTimer = null;
+    let stagedMerchImage = '';
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage almost full! Try smaller images or use direct URLs.', 'error');
+      }
+    }
+
+    function esc(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'border-red-400/50 bg-red-950/90 text-red-100'
+        : 'border-neon-cyan/40 bg-[#120d0d]/95 text-white';
+      el.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 text-xs font-semibold shadow-xl backdrop-blur-md transition ${colors}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function getSocialIcon(platform = '') {
+      const p = platform.toLowerCase();
+      if (p.includes('insta')) return 'fa-brands fa-instagram';
+      if (p.includes('tiktok')) return 'fa-brands fa-tiktok';
+      if (p.includes('you')) return 'fa-brands fa-youtube';
+      if (p.includes('spot')) return 'fa-brands fa-spotify';
+      if (p.includes('sound')) return 'fa-brands fa-soundcloud';
+      if (p.includes('twitter') || p === 'x') return 'fa-brands fa-x-twitter';
+      return 'fa-solid fa-link';
+    }
+
+    function updateCounter(inputId, counterId, max) {
+      const inp = document.getElementById(inputId);
+      const cnt = document.getElementById(counterId);
+      if (inp && cnt) cnt.textContent = `${inp.value.length}/${max}`;
+    }
+
+    // ----------------------------------------------------------------
+    // RENDER FUNCTIONS
+    // ----------------------------------------------------------------
+    function renderAll() {
+      renderBrandAndHero();
+      renderCarousel();
+      renderSinglePromo();
+      renderFollowAndContact();
+      renderVideoAndQris();
+      renderMerchMarquee();
+      renderMusicPlayer();
+      renderAdminLists();
+    }
+
+    function renderBrandAndHero() {
+      // Top navbar logo only (Hero stays clean so background image is clearly visible)
+      const logoMarkup = state.logoDataUrl
+        ? `<img src="${state.logoDataUrl}" alt="4REAL Logo" class="h-full w-full object-contain" />`
+        : DEFAULT_LOGO_SVG;
+      document.getElementById('nav-logo-wrap').innerHTML = logoMarkup;
+      const adminLogo = document.getElementById('admin-logo-preview');
+      if (adminLogo) adminLogo.innerHTML = logoMarkup;
+
+      // Editable Hero background
+      const bgLayer = document.getElementById('hero-bg-layer');
+      const bgOverlay = document.getElementById('hero-bg-overlay');
+      bgLayer.style.backgroundImage = state.heroBgUrl ? `url('${state.heroBgUrl}')` : 'none';
+      bgLayer.style.filter = `blur(${Number(state.heroBlur || 0)}px)`;
+      const alpha = Math.max(0, Math.min(0.95, Number(state.heroDarkness ?? 55) / 100));
+      bgOverlay.style.backgroundColor = `rgba(8, 6, 6, ${alpha})`;
+
+      // Editable Band Narrative
+      document.getElementById('band-description').textContent = state.description || '';
+    }
+
+    // Smooth 3-Second Cross-Fade Carousel
+    function renderCarousel() {
+      const slidesWrap = document.getElementById('carousel-slides');
+      const dotsWrap = document.getElementById('carousel-dots');
+      const captionEl = document.getElementById('carousel-caption');
+
+      if (!state.photos.length) {
+        slidesWrap.innerHTML = `<div class="flex h-full items-center justify-center text-xs text-neutral-400">No photos yet. Upload images in Admin Studio.</div>`;
+        dotsWrap.innerHTML = '';
+        captionEl.textContent = '';
+        return;
+      }
+
+      if (currentSlide >= state.photos.length) currentSlide = 0;
+
+      if (slidesWrap.dataset.photoCount !== String(state.photos.length)) {
+        slidesWrap.dataset.photoCount = String(state.photos.length);
+        slidesWrap.innerHTML = state.photos.map((p, idx) => `
+          <div data-slide-idx="${idx}" class="carousel-slide absolute inset-0 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+            <img src="${p.url}" alt="${esc(p.caption || '4REAL Gallery')}" class="h-full w-full object-cover ${idx === currentSlide ? 'carousel-active-img' : ''}" onerror="this.src='https://placehold.co/1200x675/1a0f0f/FFB703?text=4REAL'" />
+          </div>
+        `).join('');
+      } else {
+        slidesWrap.querySelectorAll('[data-slide-idx]').forEach((el, idx) => {
+          const img = el.querySelector('img');
+          if (idx === currentSlide) {
+            el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+            el.classList.add('opacity-100', 'z-10');
+            if (img) {
+              img.classList.remove('carousel-active-img');
+              void img.offsetWidth;
+              img.classList.add('carousel-active-img');
+            }
+          } else {
+            el.classList.remove('opacity-100', 'z-10');
+            el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+          }
+        });
+      }
+
+      captionEl.textContent = state.photos[currentSlide].caption || '';
+      dotsWrap.innerHTML = state.photos.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-1.5 rounded-full transition-all duration-300 ${idx === currentSlide ? 'w-6 bg-neon-magenta glow-magenta' : 'w-1.5 bg-white/30 hover:bg-white/60'}"></button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      if (state.photos.length < 2) return;
+      currentSlide = (currentSlide + 1) % state.photos.length;
+      renderCarousel();
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      renderCarousel();
+      startAutoCarousel();
+    }
+
+    function startAutoCarousel() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(nextSlide, 3000);
+    }
+
+    function renderSinglePromo() {
+      const s = state.singlePromo || {};
+      document.getElementById('single-cover-img').src = s.coverUrl || 'https://placehold.co/600x600/0f171a/00F5D4?text=4REAL+SINGLE';
+      document.getElementById('single-title').textContent = s.title || 'Untitled Single';
+      document.getElementById('single-release-date').textContent = s.releaseDate || 'Coming Soon';
+      document.getElementById('single-teaser').textContent = s.teaser || '';
+      const btn = document.getElementById('single-presave-btn');
+      btn.href = s.link || '#';
+    }
+
+    function renderFollowAndContact() {
+      const rawWa = (state.contact.whatsapp || '').replace(/[^\d]/g, '');
+      const waLink = document.getElementById('contact-wa-link');
+      waLink.href = rawWa ? `https://wa.me/${rawWa}` : '#';
+      document.getElementById('contact-wa-text').textContent = state.contact.whatsapp || 'Not configured';
+
+      const email = state.contact.email || '';
+      const emailLink = document.getElementById('contact-email-link');
+      emailLink.href = email ? `mailto:${encodeURIComponent(email)}` : '#';
+      document.getElementById('contact-email-text').textContent = email || 'Not configured';
+
+      const grid = document.getElementById('social-links-grid');
+      grid.innerHTML = state.socials.map(s => `
+        <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/55 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-neutral-100 hover:border-neon-magenta hover:bg-neon-magenta/10 hover:text-neon-magenta transition active:scale-95">
+          <i class="${getSocialIcon(s.platform)} text-sm"></i>
+          <span>${esc(s.platform)}</span>
+        </a>
+      `).join('') || `<p class="text-xs text-neutral-400">No social links configured yet.</p>`;
+    }
+
+    function toEmbedUrl(url) {
+      if (!url) return null;
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`;
+      return null;
+    }
+
+    function renderVideoAndQris() {
+      const stage = document.getElementById('video-stage');
+      const vUrl = state.videoUrl || '';
+      const embed = toEmbedUrl(vUrl);
+
+      if (!vUrl) {
+        stage.innerHTML = `<div class="p-6 text-center text-xs text-neutral-400"><i class="fa-solid fa-film mb-2 text-2xl text-neon-cyan/70 block"></i>No video added yet. Upload a reel or add a YouTube URL in Admin Studio.</div>`;
+      } else if (embed) {
+        stage.innerHTML = `<iframe src="${embed}" class="h-full w-full" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+      } else {
+        stage.innerHTML = `<video src="${vUrl}" controls playsinline class="h-full w-full object-cover"></video>`;
+      }
+
+      const qrisSrc = state.qrisDataUrl || DEFAULT_QRIS_URL;
+      document.getElementById('qris-display-img').src = qrisSrc;
+      document.getElementById('qris-zoom-img').src = qrisSrc;
+    }
+
+    function renderMerchMarquee() {
+      const track = document.getElementById('merch-marquee-track');
+      if (!state.merch.length) {
+        track.innerHTML = `<div class="px-6 py-4 text-xs text-neutral-400">No merchandise items yet. Add drops in Admin Studio.</div>`;
+        return;
+      }
+      const cards = state.merch.map(item => `
+        <a href="${esc(item.link || '#')}" target="_blank" rel="noopener noreferrer" class="group flex w-56 shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#120d0d] p-2.5 text-left transition hover:border-neon-gold/60">
+          <div class="aspect-square w-full overflow-hidden rounded-xl bg-black">
+            <img src="${item.image || 'https://placehold.co/400x400/1a1414/FFB703?text=4REAL+MERCH'}" alt="${esc(item.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/400x400/1a1414/FFB703?text=4REAL'" />
+          </div>
+          <p class="mt-2.5 truncate text-xs font-bold text-white">${esc(item.title)}</p>
+          <div class="mt-1 flex items-center gap-2 text-[11px]">
+            ${item.origPrice ? `<span class="text-neutral-500 line-through">${esc(item.origPrice)}</span>` : ''}
+            <span class="font-extrabold text-neon-gold">${esc(item.discPrice || '')}</span>
+          </div>
+        </a>
+      `).join('');
+      // Duplicate for seamless infinite horizontal loop
+      track.innerHTML = cards + cards;
+    }
+
+    function renderMusicPlayer() {
+      const audio = document.getElementById('bg-audio');
+      document.getElementById('music-track-title').textContent = state.music.title || '4REAL Lounge Vibe';
+      if (state.music.url && audio.getAttribute('src') !== state.music.url) {
+        audio.setAttribute('src', state.music.url);
+      } else if (!state.music.url) {
+        audio.removeAttribute('src');
+        document.getElementById('music-track-status').textContent = 'No audio set in Studio';
+        document.getElementById('music-toggle-icon').className = 'fa-solid fa-play text-xs';
+      }
+    }
+
+    function toggleBackgroundMusic() {
+      const audio = document.getElementById('bg-audio');
+      const icon = document.getElementById('music-toggle-icon');
+      const status = document.getElementById('music-track-status');
+
+      if (!state.music.url) {
+        showToast('Add a music URL or MP3 in Admin Studio first.', 'error');
+        return;
+      }
+      if (audio.paused) {
+        audio.play().then(() => {
+          icon.className = 'fa-solid fa-pause text-xs';
+          status.textContent = 'Now playing';
+        }).catch(() => {
+          showToast('Tap again or check audio URL.', 'error');
+        });
+      } else {
+        audio.pause();
+        icon.className = 'fa-solid fa-play text-xs';
+        status.textContent = 'Paused';
+      }
+    }
+
+    // ----------------------------------------------------------------
+    // SONG REQUEST MODAL
+    // ----------------------------------------------------------------
+    function openRequestModal() {
+      document.getElementById('request-modal').classList.remove('hidden');
+      document.getElementById('request-modal').classList.add('flex');
+    }
+    function closeRequestModal() {
+      document.getElementById('request-modal').classList.add('hidden');
+      document.getElementById('request-modal').classList.remove('flex');
+    }
+    function submitSongRequest(e) {
+      e.preventDefault();
+      const entry = {
+        id: Date.now(),
+        ig: document.getElementById('req-ig').value.trim(),
+        title: document.getElementById('req-title').value.trim(),
+        artist: document.getElementById('req-artist').value.trim(),
+        note: document.getElementById('req-note').value.trim(),
+        time: new Date().toLocaleString()
+      };
+      state.requests.unshift(entry);
+      saveState();
+      renderAdminLists();
+      document.getElementById('song-request-form').reset();
+      updateCounter('req-ig', 'count-ig', 50);
+      updateCounter('req-title', 'count-title', 50);
+      updateCounter('req-artist', 'count-artist', 50);
+      updateCounter('req-note', 'count-note', 100);
+      closeRequestModal();
+      showToast('Song request sent to the 4REAL booth!');
+    }
+
+    // ----------------------------------------------------------------
+    // QRIS ZOOM MODAL
+    // ----------------------------------------------------------------
+    function openQrisZoom() {
+      document.getElementById('qris-zoom-modal').classList.remove('hidden');
+      document.getElementById('qris-zoom-modal').classList.add('flex');
+    }
+    function closeQrisZoom() {
+      document.getElementById('qris-zoom-modal').classList.add('hidden');
+      document.getElementById('qris-zoom-modal').classList.remove('flex');
+    }
+
+    // ----------------------------------------------------------------
+    // ADMIN AUTH & STUDIO
+    // ----------------------------------------------------------------
+    function openAdminGate() {
+      if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
+        openAdminStudio();
+      } else {
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+        document.getElementById('admin-login-modal').classList.add('flex');
+      }
+    }
+    function closeAdminLogin() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('flex');
+    }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      if (u === 'admin' && p === '1234Real') {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+        document.getElementById('admin-btn-label').textContent = 'Studio';
+        closeAdminLogin();
+        openAdminStudio();
+        showToast('Welcome to 4REAL Admin Studio');
+      } else {
+        showToast('Invalid credentials', 'error');
+      }
+    }
+    function adminLogout() {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      document.getElementById('admin-btn-label').textContent = 'Admin';
+      closeAdminStudio();
+      showToast('Logged out of Admin Studio');
+    }
+    function openAdminStudio() {
+      populateAdminFields();
+      renderAdminLists();
+      switchAdminTab('tab-hero');
+      document.getElementById('admin-studio-modal').classList.remove('hidden');
+      document.getElementById('admin-studio-modal').classList.add('flex');
+    }
+    function closeAdminStudio() {
+      document.getElementById('admin-studio-modal').classList.add('hidden');
+      document.getElementById('admin-studio-modal').classList.remove('flex');
+    }
+    function switchAdminTab(tabId) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'admin-tab whitespace-nowrap rounded-xl bg-neon-magenta px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white transition';
+        } else {
+          btn.className = 'admin-tab whitespace-nowrap rounded-xl bg-white/5 px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-neutral-300 hover:bg-white/10 transition';
+        }
+      });
+    }
+
+    function populateAdminFields() {
+      document.getElementById('hero-dark-slider').value = state.heroDarkness ?? 55;
+      document.getElementById('hero-dark-val').textContent = `${state.heroDarkness ?? 55}%`;
+      document.getElementById('hero-blur-slider').value = state.heroBlur ?? 0;
+      document.getElementById('hero-blur-val').textContent = `${state.heroBlur ?? 0}px`;
+      document.getElementById('admin-bio-input').value = state.description || '';
+      updateCounter('admin-bio-input', 'admin-bio-count', 1000);
+
+      document.getElementById('single-title-input').value = state.singlePromo.title || '';
+      document.getElementById('single-date-input').value = state.singlePromo.releaseDate || '';
+      document.getElementById('single-teaser-input').value = state.singlePromo.teaser || '';
+      document.getElementById('single-link-input').value = state.singlePromo.link || '';
+
+      document.getElementById('contact-wa-input').value = state.contact.whatsapp || '';
+      document.getElementById('contact-email-input').value = state.contact.email || '';
+
+      document.getElementById('video-url-input').value = state.videoUrl && !state.videoUrl.startsWith('data:') ? state.videoUrl : '';
+      document.getElementById('music-title-input').value = state.music.title || '';
+      document.getElementById('music-url-input').value = state.music.url && !state.music.url.startsWith('data:') ? state.music.url : '';
+    }
+
+    function renderAdminLists() {
+      // Carousel list
+      const photosList = document.getElementById('admin-photos-list');
+      if (photosList) {
+        photosList.innerHTML = state.photos.map((p, idx) => `
+          <div class="relative overflow-hidden rounded-xl border border-white/10 bg-black">
+            <img src="${p.url}" class="aspect-video w-full object-cover" />
+            <div class="flex items-center justify-between gap-2 p-2">
+              <span class="truncate text-[10px] text-neutral-300">${esc(p.caption || 'Slide')}</span>
+              <button onclick="deleteCarouselPhoto(${idx})" class="text-xs text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Socials list
+      const socialsList = document.getElementById('admin-socials-list');
+      if (socialsList) {
+        socialsList.innerHTML = state.socials.map((s, idx) => `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/60 px-3 py-2 text-xs">
+            <span class="truncate"><i class="${getSocialIcon(s.platform)} mr-2 text-neon-magenta"></i><strong>${esc(s.platform)}</strong> — ${esc(s.url)}</span>
+            <button onclick="deleteSocial(${idx})" class="shrink-0 text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `).join('');
+      }
+
+      // Merch list
+      const merchList = document.getElementById('admin-merch-list');
+      if (merchList) {
+        merchList.innerHTML = state.merch.map((m, idx) => `
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/60 p-2.5">
+            <div class="flex min-w-0 items-center gap-3">
+              <img src="${m.image || ''}" class="h-12 w-12 shrink-0 rounded-lg object-cover bg-black" />
+              <div class="min-w-0 text-xs">
+                <p class="truncate font-bold text-white">${esc(m.title)}</p>
+                <p class="text-[11px] text-neon-gold">${esc(m.discPrice)}</p>
+              </div>
+            </div>
+            <button onclick="deleteMerch(${idx})" class="shrink-0 text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `).join('');
+      }
+
+      // Requests list
+      document.getElementById('req-badge-count').textContent = state.requests.length;
+      const reqList = document.getElementById('admin-requests-list');
+      if (reqList) {
+        reqList.innerHTML = state.requests.map((r, idx) => `
+          <div class="rounded-2xl border border-white/10 bg-black/60 p-3.5 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-bold text-white">${esc(r.title)} <span class="font-normal text-neutral-400">by</span> ${esc(r.artist)}</p>
+                <p class="mt-0.5 text-[11px] font-semibold text-neon-cyan">${esc(r.ig)} • <span class="font-normal text-neutral-500">${esc(r.time)}</span></p>
+              </div>
+              <button onclick="deleteRequest(${idx})" class="text-red-400 hover:text-red-300"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            ${r.note ? `<p class="mt-2 rounded-lg bg-white/5 p-2 text-[11px] text-neutral-200">${esc(r.note)}</p>` : ''}
+          </div>
+        `).join('') || `<p class="text-xs text-neutral-400">No song requests yet.</p>`;
+      }
+    }
+
+    // Admin File Helpers
+    function readAsDataURL(file, cb) {
+      const reader = new FileReader();
+      reader.onload = () => cb(reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    function uploadHeroBg(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => { state.heroBgUrl = data; saveState(); renderBrandAndHero(); showToast('Hero background updated'); });
+    }
+    function clearHeroBg() {
+      state.heroBgUrl = ''; saveState(); renderBrandAndHero(); showToast('Hero background cleared');
+    }
+    function updateHeroFilters() {
+      state.heroDarkness = Number(document.getElementById('hero-dark-slider').value);
+      state.heroBlur = Number(document.getElementById('hero-blur-slider').value);
+      document.getElementById('hero-dark-val').textContent = `${state.heroDarkness}%`;
+      document.getElementById('hero-blur-val').textContent = `${state.heroBlur}px`;
+      saveState();
+      renderBrandAndHero();
+    }
+    function uploadLogo(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => { state.logoDataUrl = data; saveState(); renderBrandAndHero(); showToast('Navbar logo updated'); });
+    }
+    function clearLogo() {
+      state.logoDataUrl = ''; saveState(); renderBrandAndHero(); showToast('Navbar logo reset');
+    }
+    function saveBio() {
+      state.description = document.getElementById('admin-bio-input').value.trim();
+      saveState(); renderBrandAndHero(); showToast('Band narrative saved');
+    }
+
+    function uploadCarouselPhoto(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const caption = document.getElementById('photo-caption-input').value.trim();
+      readAsDataURL(f, data => {
+        state.photos.push({ url: data, caption });
+        document.getElementById('photo-caption-input').value = '';
+        saveState();
+        document.getElementById('carousel-slides').dataset.photoCount = '';
+        renderCarousel();
+        renderAdminLists();
+        showToast('Carousel photo added');
+      });
+    }
+    function deleteCarouselPhoto(idx) {
+      state.photos.splice(idx, 1);
+      saveState();
+      document.getElementById('carousel-slides').dataset.photoCount = '';
+      renderCarousel();
+      renderAdminLists();
+      showToast('Photo removed');
+    }
+
+    function uploadSingleCover(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => { state.singlePromo.coverUrl = data; saveState(); renderSinglePromo(); showToast('Single cover updated'); });
+    }
+    function saveSinglePromo() {
+      state.singlePromo.title = document.getElementById('single-title-input').value.trim();
+      state.singlePromo.releaseDate = document.getElementById('single-date-input').value.trim();
+      state.singlePromo.teaser = document.getElementById('single-teaser-input').value.trim();
+      state.singlePromo.link = document.getElementById('single-link-input').value.trim();
+      saveState(); renderSinglePromo(); showToast('Single promo saved');
+    }
+
+    function saveContact() {
+      state.contact.whatsapp = document.getElementById('contact-wa-input').value.trim();
+      state.contact.email = document.getElementById('contact-email-input').value.trim();
+      saveState(); renderFollowAndContact(); showToast('Contact details saved');
+    }
+    function addSocialLink() {
+      const platform = document.getElementById('social-platform-input').value;
+      const url = document.getElementById('social-url-input').value.trim();
+      if (!url) return showToast('Enter a valid URL', 'error');
+      state.socials.push({ platform, url });
+      document.getElementById('social-url-input').value = '';
+      saveState(); renderFollowAndContact(); renderAdminLists(); showToast('Social link added');
+    }
+    function deleteSocial(idx) {
+      state.socials.splice(idx, 1); saveState(); renderFollowAndContact(); renderAdminLists(); showToast('Social link deleted');
+    }
+
+    function saveVideoUrl() {
+      state.videoUrl = document.getElementById('video-url-input').value.trim();
+      saveState(); renderVideoAndQris(); showToast('Video URL saved');
+    }
+    function uploadLocalVideo(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => { state.videoUrl = data; saveState(); renderVideoAndQris(); showToast('Local video uploaded'); });
+    }
+    function clearVideo() {
+      state.videoUrl = ''; saveState(); renderVideoAndQris(); showToast('Video removed');
+    }
+    function uploadQris(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => { state.qrisDataUrl = data; saveState(); renderVideoAndQris(); showToast('QRIS image updated'); });
+    }
+    function clearQris() {
+      state.qrisDataUrl = ''; saveState(); renderVideoAndQris(); showToast('QRIS reset');
+    }
+
+    function stageMerchImage(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => {
+        stagedMerchImage = data;
+        document.getElementById('merch-img-label').textContent = 'Image Ready ✓';
+      });
+    }
+    function addMerchItem() {
+      const title = document.getElementById('merch-title-input').value.trim();
+      if (!title) return showToast('Enter an item title', 'error');
+      state.merch.push({
+        title,
+        link: document.getElementById('merch-link-input').value.trim() || '#',
+        origPrice: document.getElementById('merch-orig-input').value.trim(),
+        discPrice: document.getElementById('merch-disc-input').value.trim(),
+        image: stagedMerchImage || 'https://placehold.co/400x400/1a1414/FFB703?text=4REAL+MERCH'
+      });
+      stagedMerchImage = '';
+      document.getElementById('merch-img-label').textContent = 'Choose Merch Image';
+      document.getElementById('merch-title-input').value = '';
+      document.getElementById('merch-link-input').value = '';
+      document.getElementById('merch-orig-input').value = '';
+      document.getElementById('merch-disc-input').value = '';
+      saveState(); renderMerchMarquee(); renderAdminLists(); showToast('Merch item added');
+    }
+    function deleteMerch(idx) {
+      state.merch.splice(idx, 1); saveState(); renderMerchMarquee(); renderAdminLists(); showToast('Merch item removed');
+    }
+
+    function saveMusicUrl() {
+      state.music.title = document.getElementById('music-title-input').value.trim() || '4REAL Lounge Vibe';
+      state.music.url = document.getElementById('music-url-input').value.trim();
+      saveState(); renderMusicPlayer(); showToast('Background music updated');
+    }
+    function uploadMusicFile(e) {
+      const f = e.target.files[0]; if (!f) return;
+      readAsDataURL(f, data => {
+        state.music.title = document.getElementById('music-title-input').value.trim() || f.name;
+        state.music.url = data;
+        saveState(); renderMusicPlayer(); showToast('MP3 uploaded');
+      });
+    }
+    function clearMusic() {
+      state.music.url = ''; saveState(); renderMusicPlayer(); showToast('Background music removed');
+    }
+
+    function deleteRequest(idx) {
+      state.requests.splice(idx, 1); saveState(); renderAdminLists(); showToast('Request deleted');
+    }
+    function clearAllRequests() {
+      state.requests = []; saveState(); renderAdminLists(); showToast('All requests cleared');
+    }
+
+    // ----------------------------------------------------------------
+    // SCROLL-TRIGGERED MORPH OBSERVER (DOWN & UP)
+    // ----------------------------------------------------------------
+    function initScrollMorph() {
+      const boxes = document.querySelectorAll('.morph-box');
+      if (!('IntersectionObserver' in window)) {
+        boxes.forEach(b => b.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+          else entry.target.classList.remove('is-visible');
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      boxes.forEach(box => observer.observe(box));
+    }
+
+    // Boot
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
+      document.getElementById('admin-btn-label').textContent = 'Studio';
+    }
+    renderAll();
+    startAutoCarousel();
+    initScrollMorph();
+  </script>
+</body>
+</html>
